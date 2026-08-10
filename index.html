@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Regex Challenge Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Welcome Screen -->
+    <section id="welcome-screen" class="screen">
+      <div class="card horror-card">
+        <h1 class="main-title">Regex Challenge Game</h1>
+        <p class="subtitle">Select a difficulty level to start matching regex patterns.</p>
+        
+        <div class="difficulty-options">
+          <button class="btn diff-btn" data-difficulty="easy">
+            <span class="diff-title">🟢 Easy Level</span>
+            <span class="diff-desc">10 Challenges • 20 Seconds per pattern</span>
+          </button>
+          <button class="btn diff-btn" data-difficulty="medium">
+            <span class="diff-title">🟡 Medium Level</span>
+            <span class="diff-desc">10 Challenges • 15 Seconds per pattern</span>
+          </button>
+          <button class="btn diff-btn" data-difficulty="hard">
+            <span class="diff-title">🔴 Hard Level</span>
+            <span class="diff-desc">10 Challenges • 10 Seconds per pattern</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Level Note / Study Module Screen -->
+    <section id="briefing-screen" class="screen hidden">
+      <div class="card horror-card">
+        <h2 id="briefing-title">Level Study Note</h2>
+        
+        <div id="briefing-comparison" class="comparison-box"></div>
+
+        <!-- Scoring System Explanation -->
+        <div class="scoring-rules-box">
+          <div class="scoring-title">⚡ Scoring System & Ratings</div>
+          <ul class="scoring-list">
+            <li><strong>Base Score:</strong> 100 Points per correct match.</li>
+            <li><strong>Time Bonus:</strong> +10 Points for every remaining second on timer.</li>
+            <li><strong>Skipped / Wrong:</strong> 0 Points.</li>
+            <li><strong>Passing Threshold:</strong> 70% Accuracy (7/10 Solved) to pass Mission.</li>
+          </ul>
+        </div>
+        
+        <h3>Patterns in this Level:</h3>
+        <ul id="briefing-pattern-list" class="pattern-list"></ul>
+
+        <button id="start-game-btn" class="btn primary">Start Challenge</button>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game-screen" class="screen hidden">
+      <div class="card horror-card" id="game-card">
+        
+        <!-- Score Pop Overlay -->
+        <div id="score-pop" class="score-pop hidden">+100</div>
+
+        <div class="header">
+          <div>Challenge <span id="challenge-number">1</span>/10</div>
+          <div class="score-container">
+            <div class="score-badge">Score: <span id="score">0</span></div>
+          </div>
+        </div>
+
+        <div class="timer-bar-container">
+          <div id="timer-bar" class="timer-bar"></div>
+        </div>
+
+        <div class="card-header">
+          <h2>Match this regex pattern:</h2>
+          <div id="timer-display" class="timer-display">20s</div>
+        </div>
+
+        <pre id="regex-display" class="regex"></pre>
+        <div id="hint" class="hint"></div>
+
+        <!-- Input Section with Live Character Count -->
+        <div class="input-header">
+          <label for="answer">Your Input Test String:</label>
+          <span class="char-count-badge">Count: <strong id="char-count">0</strong> chars</span>
+        </div>
+        <input id="answer" autocomplete="off" placeholder="Type a matching string..." />
+        
+        <div class="actions">
+          <button id="submit-button" class="btn primary">Check Answer</button>
+          <button id="skip-button" class="btn warning-btn">Skip Challenge</button>
+        </div>
+
+        <div id="feedback" class="feedback"></div>
+
+        <div class="meta">
+          <button id="quit-button" class="btn danger-btn">Quit Game</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- End Screen -->
+    <section id="end-screen" class="screen hidden">
+      <div class="card horror-card text-center">
+        <h1 id="end-title" class="main-title">Mission Complete!</h1>
+        <p id="end-subtitle" class="subtitle"></p>
+        
+        <div class="final-score" id="final-score">0</div>
+        <p class="small">Total Performance Score</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-solved">0</span>
+            <span class="stat-label">Solved</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-wrong">0</span>
+            <span class="stat-label">Wrong</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-skipped">0</span>
+            <span class="stat-label">Skipped</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-accuracy">0%</span>
+            <span class="stat-label">Accuracy</span>
+          </div>
+        </div>
+
+        <!-- Correction Table -->
+        <div class="review-container">
+          <h3>Pattern Breakdown & Corrections</h3>
+          <div id="review-list" class="review-list"></div>
+        </div>
+
+        <div class="end-actions">
+          <button id="restart-button" class="btn primary">Play Again</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
